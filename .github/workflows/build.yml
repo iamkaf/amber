@@ -6,15 +6,6 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      max-parallel:
-        description: Concurrent build jobs for the CI pilot
-        type: number
-        default: 8
-      strict-gradle-cache:
-        description: Restore Gradle home only from the same build job
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -26,8 +17,6 @@ concurrency:
 
 jobs:
   build:
-    uses: iamkaf/multiloader-conventions/.github/workflows/mod-build.yml@a0ce866f7cd90edddf818372a272c810e53db4ca
+    uses: iamkaf/multiloader-conventions/.github/workflows/mod-build.yml@1857662711182b0303883bfc297076a11a0ffd4f
     with:
-      max-parallel: ${{ inputs.max-parallel || 8 }}
-      strict-gradle-cache: ${{ inputs.strict-gradle-cache || false }}
-      cache-diagnostics-job: 26.2-neoforge
+      max-parallel: 8
