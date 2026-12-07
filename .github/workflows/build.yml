@@ -18,6 +18,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: build-${{ github.event.pull_request.number || github.ref }}
@@ -25,7 +26,7 @@ concurrency:
 
 jobs:
   build:
-    uses: iamkaf/multiloader-conventions/.github/workflows/mod-build.yml@c04ba0b9b350143f6074a3da4a470dbdefff07cc
+    uses: iamkaf/multiloader-conventions/.github/workflows/mod-build.yml@a0ce866f7cd90edddf818372a272c810e53db4ca
     with:
       max-parallel: ${{ inputs.max-parallel || 8 }}
       strict-gradle-cache: ${{ inputs.strict-gradle-cache || false }}
