@@ -70,10 +70,13 @@ public final class ClientCompat {
                 x,
                 y,
                 DefaultTooltipPositioner.INSTANCE,
-                //? if >=26.3 {
+                //? if >=26.4 {
                 stack.get(DataComponents.TOOLTIP_STYLE),
+                1
+                //?} else if >=26.3 {
+                /*stack.get(DataComponents.TOOLTIP_STYLE),
                 true
-                //?} else {
+                *///?} else {
                 /*stack.get(DataComponents.TOOLTIP_STYLE)
                 *///?}
         );

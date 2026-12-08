@@ -46,6 +46,11 @@ import net.minecraft.core.component.DataComponentMap;
 
 import java.util.function.Consumer;
 //?}
+//? if >=26.4 {
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+//?}
 //? if >=26.1 {
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents;
@@ -221,12 +226,27 @@ final class FabricAmberEventHandlers {
     }
 
     static void registerRenderHudEvents() {
-        //? if >=26.1 {
-        HudElementRegistry.addLast(
+        //? if >=26.4 {
+        // Fabric updates HUD elements with the frame's delta tracker before extracting them.
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "render_hud"), new HudElement() {
+            private DeltaTracker deltaTracker = DeltaTracker.ZERO;
+
+            @Override
+            public void update(DeltaTracker deltaTracker) {
+                this.deltaTracker = deltaTracker;
+            }
+
+            @Override
+            public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+                HudEvents.RENDER_HUD.invoker().onHudRender(guiGraphics, deltaTracker);
+            }
+        });
+        //?} else if >=26.1 {
+        /*HudElementRegistry.addLast(
                 Identifier.fromNamespaceAndPath(Constants.MOD_ID, "render_hud"),
                 (guiGraphics, tickDelta) -> HudEvents.RENDER_HUD.invoker().onHudRender(guiGraphics, tickDelta)
         );
-        //?} else {
+        *///?} else {
         /*HudRenderCallback.EVENT.register((guiGraphics, tickDelta) -> {
             HudEvents.RENDER_HUD.invoker().onHudRender(guiGraphics, tickDelta);
         });

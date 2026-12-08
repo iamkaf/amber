@@ -697,11 +697,14 @@ public final class WorldFunctions {
             return false;
         }
 
-        //? if >=1.20.5 {
+        //? if >=26.4 {
         return serverLevel.structureManager()
+                .getStructureWithPieceAt(position, holder -> holder.is(structure)) != null;
+        //?} else if >=1.20.5 {
+        /*return serverLevel.structureManager()
                 .getStructureWithPieceAt(position, holder -> holder.is(structure))
                 .isValid();
-        //?} else {
+        *///?} else {
         /*return serverLevel.structureManager().getStructureWithPieceAt(position, structure).isValid();*/
         //?}
     }

@@ -8,6 +8,8 @@ import com.iamkaf.amber.util.Env;
 import com.iamkaf.amber.util.EnvExecutor;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+//? if >=26.4
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.server.level.ServerPlayer;
 import java.util.Optional;
@@ -21,8 +23,10 @@ public final class AmberDoctorCommands {
             var server = Commands.literal("server")
                     .executes(context -> inspect(context.getSource(), player(context.getSource())))
                     .then(Commands.argument("player", EntityArgument.player())
-                            //? if >=1.21.11
-                            .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
+                            //? if >=26.4
+                            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
+                            //? if >=1.21.11 && <26.4
+                            /*.requires(Commands.hasPermission(Commands.LEVEL_ADMINS))*/
                             //? if <1.21.11
                             /*.requires(source -> source.hasPermission(Commands.LEVEL_ADMINS))*/
                             .executes(context -> inspect(context.getSource(),

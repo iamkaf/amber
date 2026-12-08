@@ -19,6 +19,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 //? if <1.19.2
 /*import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;*/
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+//? if >=26.4
+import java.util.Optional;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityAfterDamageMixin {
@@ -103,9 +105,16 @@ public abstract class LivingEntityAfterDamageMixin {
             ServerLevel level,
             DamageSource source,
             float damage,
-            CallbackInfoReturnable<Float> cir
+            //? if >=26.4 {
+            CallbackInfoReturnable<Optional<Float>> cir
+    ) {
+        // From 26.4 vanilla counts any resolved block as blocked, including zero-damage hits.
+        boolean blocked = cir.getReturnValue().isPresent();
+            //?} else {
+            /*CallbackInfoReturnable<Float> cir
     ) {
         boolean blocked = cir.getReturnValueF() > 0.0F;
+            *///?}
         this.amber$blocked = blocked;
         this.amber$shieldBlockPending = blocked;
         this.amber$shieldBlockedDamage = damage;
