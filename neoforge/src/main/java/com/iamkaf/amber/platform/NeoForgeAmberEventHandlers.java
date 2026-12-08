@@ -423,7 +423,13 @@ final class NeoForgeAmberEventHandlers {
 
         @SubscribeEvent(priority = EventPriority.HIGH)
         public static void eventRenderGameOverlayEvent(RenderGuiEvent.Post event) {
-            HudEvents.RENDER_HUD.invoker().onHudRender(event.getGuiGraphics(), event.getPartialTick());
+            //? if >=26.4 {
+            // 26.4 dropped the partial tick from the event; the HUD extracts with the frame's delta tracker.
+            HudEvents.RENDER_HUD.invoker().onHudRender(event.getGuiGraphics(),
+                    net.minecraft.client.Minecraft.getInstance().getDeltaTracker());
+            //?} else {
+            /*HudEvents.RENDER_HUD.invoker().onHudRender(event.getGuiGraphics(), event.getPartialTick());
+            *///?}
         }
 
         @SubscribeEvent(priority = EventPriority.HIGH)

@@ -7,7 +7,10 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.ShearsDispenseItemBehavior;
+//? if >=26.4
+import net.minecraft.core.dispenser.ShearDispenseBehavior;
+//? if <26.4
+/*import net.minecraft.core.dispenser.ShearsDispenseItemBehavior;*/
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -22,15 +25,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * One dispense is one use of the shears, so shearing an entity in front of the dispenser reports one shear.
  * NeoForge shears every {@link IShearable} here, including modded ones.
  */
-@Mixin(ShearsDispenseItemBehavior.class)
+//? if >=26.4
+@Mixin(ShearDispenseBehavior.class)
+//? if <26.4
+/*@Mixin(ShearsDispenseItemBehavior.class)*/
 public abstract class ShearsDispenseItemBehaviorMixin {
     @Inject(method = "execute", at = @At("HEAD"))
-    private void amber$beginShearUse(BlockSource source, ItemStack shears, CallbackInfoReturnable<ItemStack> cir) {
+    private void amber$beginShearUse(BlockSource source, ItemStack shears, CallbackInfoReturnable<?> cir) {
         EntityShearing.beginDispenserUse(source.level(), shears);
     }
 
     @Inject(method = "execute", at = @At("RETURN"))
-    private void amber$endShearUse(CallbackInfoReturnable<ItemStack> cir) {
+    private void amber$endShearUse(CallbackInfoReturnable<?> cir) {
         EntityShearing.end();
     }
 
