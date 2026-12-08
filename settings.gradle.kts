@@ -5,12 +5,6 @@ pluginManagement {
             forRepositories(mavenLocal(), maven("https://maven.kaf.sh") { name = "Kaf Maven" })
             filter { includeGroupByRegex("com\\.iamkaf(\\..*)?") }
         }
-        maven("https://maven.kikugie.dev/snapshots") {
-            name = "KikuGie Snapshots"
-            content {
-                includeGroupByRegex("dev\\.kikugie(\\..*)?")
-            }
-        }
         gradlePluginPortal()
         mavenCentral()
     }
