@@ -20,7 +20,7 @@ public class FabricAmberEventSetup implements IAmberEventSetup {
     @Override
     public void registerClient() {
         FabricAmberEventHandlers.registerClientCommandEvents();
-        FabricAmberEventHandlers.registerRenderHudEvents();
+        FabricAmberHud.register();
         FabricAmberEventHandlers.registerStartClientTickEvents();
         FabricAmberEventHandlers.registerEndClientTickEvents();
         FabricClientConnectionEvents.register();
