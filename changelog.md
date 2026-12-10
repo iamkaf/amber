@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 See the full changelog at https://github.com/iamkaf/amber
 
+## 11.9.0
+
+### Added
+
+- Added Forge support for Minecraft 26.4.
+
 ## 11.8.0
 
 ### Changed
