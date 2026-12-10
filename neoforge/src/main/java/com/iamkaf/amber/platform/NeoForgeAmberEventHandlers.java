@@ -16,7 +16,11 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
+//? if >=26.4 {
+import net.neoforged.neoforge.client.event.RenderHudEvent;
+//?} else {
+/*import net.neoforged.neoforge.client.event.RenderGuiEvent;
+*///?}
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
@@ -422,7 +426,11 @@ final class NeoForgeAmberEventHandlers {
         }
 
         @SubscribeEvent(priority = EventPriority.HIGH)
-        public static void eventRenderGameOverlayEvent(RenderGuiEvent.Post event) {
+        //? if >=26.4 {
+        public static void eventRenderGameOverlayEvent(RenderHudEvent.Post event) {
+        //?} else {
+        /*public static void eventRenderGameOverlayEvent(RenderGuiEvent.Post event) {
+        *///?}
             //? if >=26.4 {
             // 26.4 dropped the partial tick from the event; the HUD extracts with the frame's delta tracker.
             HudEvents.RENDER_HUD.invoker().onHudRender(event.getGuiGraphics(),

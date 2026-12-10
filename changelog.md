@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 See the full changelog at https://github.com/iamkaf/amber
 
+## 11.9.1
+
+### Fixed
+
+- Fixed a crash on NeoForge 26.4.0.6 and later.
+
 ## 11.9.0
 
 ### Added
