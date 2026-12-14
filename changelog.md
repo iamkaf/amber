@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 See the full changelog at https://github.com/iamkaf/amber
 
+## 11.9.2
+
+### Fixed
+
+- Fixed a crash when respawning or returning from the End on NeoForge 26.4.0.22 and later.
+
+### Changed
+
+- Requires NeoForge 26.4.0.31 or later on Minecraft 26.4.
+
 ## 11.9.1
 
 ### Fixed
