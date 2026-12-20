@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 See the full changelog at https://github.com/iamkaf/amber
 
+## 11.9.3
+
+### Fixed
+
+- Fixed a crash on startup with Forge 26.4-67.0.6 and later when a mod adds blocks, items or other content.
+
 ## 11.9.2
 
 ### Fixed
