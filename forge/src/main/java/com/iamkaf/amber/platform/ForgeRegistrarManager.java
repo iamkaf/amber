@@ -10,7 +10,13 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import com.iamkaf.amber.Constants;
+import net.minecraftforge.fml.ModContainer;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.javafmlmod.FMLModContainer;
+//? if >=26.4
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.registries.DeferredRegister;
 //? if <1.18.2
 /*import net.minecraftforge.registries.IForgeRegistry;*/
@@ -41,13 +47,26 @@ public class ForgeRegistrarManager implements IRegistrarManager {
                 /*(IForgeRegistry) RegistryManager.ACTIVE.getRegistry(key.location()),*/
                 modId
             );
-            //? if >=1.21.6
-            reg.register(FMLJavaModLoadingContext.get().getModBusGroup());
+            //? if >=26.4
+            reg.register(modBusGroup(modId));
+            //? if >=1.21.6 && <26.4
+            /*reg.register(FMLJavaModLoadingContext.get().getModBusGroup());*/
             //? if <1.21.6
             /*reg.register(FMLJavaModLoadingContext.get().getModEventBus());*/
             return reg;
         });
     }
+
+    //? if >=26.4 {
+    // Forge 26.4-67.0.6 removed FMLJavaModLoadingContext.get(), so find the registering mod's bus by its id.
+    // A namespace that is not a loaded mod falls back to Amber's bus, which also receives RegisterEvent.
+    private static BusGroup modBusGroup(String modId) {
+        ModContainer container = ModList.getModContainerById(modId)
+            .map(ModContainer.class::cast)
+            .orElseGet(() -> ModList.getModContainerById(Constants.MOD_ID).orElseThrow());
+        return ((FMLModContainer) container).getModBusGroup();
+    }
+    //?}
 
     @Override
     public <T> Registrar<T> create(String modId, ResourceKey<Registry<T>> key) {
