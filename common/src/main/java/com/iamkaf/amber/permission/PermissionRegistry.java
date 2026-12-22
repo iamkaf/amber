@@ -5,6 +5,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 //? if >=1.21.11
 import net.minecraft.server.permissions.Permission;
+//? if >=1.21.11
+import net.minecraft.server.permissions.PermissionSet;
 
 import java.util.List;
 import java.util.Map;
@@ -40,10 +42,17 @@ public final class PermissionRegistry {
     /** The vanilla answer used when no permission system overrides the node. */
     public static boolean hasDefault(ServerPlayer player, PermissionNode node) {
         //? if >=1.21.11
-        return player.permissions().hasPermission(new Permission.HasCommandLevel(node.defaultLevel()));
+        return hasDefault(player.permissions(), node);
         //? if <1.21.11
         /*return player.hasPermissions(node.defaultLevel());*/
     }
+
+    //? if >=1.21.11 {
+    /** The vanilla answer for any permission holder, such as the console or a command block. */
+    public static boolean hasDefault(PermissionSet permissions, PermissionNode node) {
+        return permissions.hasPermission(new Permission.HasCommandLevel(node.defaultLevel()));
+    }
+    //?}
 
     @FunctionalInterface
     public interface Backend {
