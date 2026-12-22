@@ -11,7 +11,7 @@ See the full changelog at https://github.com/iamkaf/amber
 
 ### Fixed
 
-- Fixed permission checks failing on NeoForge 26.4.1.4 and later.
+- Fixed a crash when a mod checks permissions on NeoForge 26.4.1.4 and later.
 
 ### Changed
 
