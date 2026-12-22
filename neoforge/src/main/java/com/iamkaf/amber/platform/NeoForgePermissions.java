@@ -32,7 +32,11 @@ final class NeoForgePermissions implements PermissionRegistry.Backend {
 
     private static net.neoforged.neoforge.server.permission.nodes.PermissionNode<Boolean> nativeNode(PermissionNode node) {
         return new net.neoforged.neoforge.server.permission.nodes.PermissionNode<>(node.id(), PermissionTypes.BOOLEAN,
-                (player, playerId, context) -> player != null && PermissionRegistry.hasDefault(player, node));
+                // Null for an offline player. NeoForge 26.4.1.4 and later also pass the console and command blocks.
+                //? if >=1.21.11
+                (target, playerId, context) -> target != null && PermissionRegistry.hasDefault(target.permissions(), node));
+                //? if <1.21.11
+                /*(player, playerId, context) -> player != null && PermissionRegistry.hasDefault(player, node));*/
     }
 
     @Override

@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 See the full changelog at https://github.com/iamkaf/amber
 
+## 11.10.1
+
+### Fixed
+
+- Fixed a crash when a mod checks permissions on NeoForge 26.4.1.4 and later.
+
+### Changed
+
+- Requires NeoForge 26.4.1.5 or later on Minecraft 26.4.1.
+
 ## 11.10.0
 
 ### Changed
